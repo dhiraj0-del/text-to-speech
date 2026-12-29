@@ -49,7 +49,7 @@ text-to-speech/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/dhiraj0-del/text-to-speech.git
 cd text-to-speech
 ```
 
