@@ -99,5 +99,5 @@ Frontend URL: `http://localhost:5173`
 
 Generated speech is saved as MP3 files in `backend/generated_audio/` and served through the backend.
 
-## License
+
 
