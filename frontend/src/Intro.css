@@ -1,0 +1,423 @@
+
+/* =========================================
+   LIQUID VOICE PORTAL
+   CINEMATIC 3D WORMHOLE INTRO
+========================================= */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    linear-gradient(
+      rgba(5, 8, 25, 0.18),
+      rgba(5, 8, 25, 0.28)
+    ),
+    url('/images/portal-water.jpeg') center center / cover no-repeat;
+
+  color: white;
+  perspective: 1200px;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Deep space background */
+
+.intro-screen::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -2;
+
+  background:
+    radial-gradient(circle at 50% 50%, rgba(20, 75, 145, 0.22), transparent 35%),
+    radial-gradient(circle at 25% 30%, rgba(91, 33, 182, 0.12), transparent 30%),
+    radial-gradient(circle at 75% 70%, rgba(14, 165, 233, 0.12), transparent 30%);
+
+  animation: spaceDrift 12s ease-in-out infinite alternate;
+}
+
+/* Space portal scene */
+
+.intro-space {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  opacity: 0;
+  transform: scale(0.25);
+
+  transition:
+    opacity 1s ease,
+    transform 2.8s cubic-bezier(0.16, 1, 0.3, 1);
+
+  pointer-events: none;
+}
+
+/* Portal tunnel */
+
+.portal-tunnel {
+  position: relative;
+  width: min(55vw, 520px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 0 35px rgba(56, 189, 248, 0.45));
+}
+
+/* Energy rings */
+
+.tunnel-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transform-style: preserve-3d;
+}
+
+.ring-one {
+  border-top-color: #7dd3fc;
+  border-right-color: rgba(56, 189, 248, 0.85);
+  border-bottom-color: rgba(129, 140, 248, 0.5);
+  border-left-color: transparent;
+
+  box-shadow:
+    0 0 15px #38bdf8,
+    inset 0 0 15px rgba(56, 189, 248, 0.35);
+
+  animation: ringSpin 2.2s linear infinite;
+}
+
+.ring-two {
+  inset: 9%;
+  border-width: 5px;
+  border-top-color: #a78bfa;
+  border-left-color: rgba(139, 92, 246, 0.8);
+  border-right-color: transparent;
+  border-bottom-color: rgba(56, 189, 248, 0.6);
+
+  box-shadow:
+    0 0 25px rgba(139, 92, 246, 0.8),
+    inset 0 0 20px rgba(139, 92, 246, 0.25);
+
+  animation: ringSpinReverse 3s linear infinite;
+}
+
+.ring-three {
+  inset: 19%;
+  border-width: 2px;
+  border-top-color: rgba(186, 230, 253, 0.95);
+  border-bottom-color: rgba(56, 189, 248, 0.8);
+  border-left-color: transparent;
+  border-right-color: transparent;
+
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+
+  animation: ringSpin 1.4s linear infinite;
+}
+
+/* Dark event horizon */
+
+.tunnel-core {
+  position: absolute;
+  inset: 29%;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle, #000 0%, #020617 42%, #07152b 68%, #38bdf8 100%);
+
+  box-shadow:
+    0 0 25px rgba(56, 189, 248, 0.8),
+    0 0 60px rgba(139, 92, 246, 0.55),
+    inset 0 0 30px #000;
+
+  animation: corePulse 2s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   MAIN TITLE - WHITE LETTERS + NEON OUTLINE
+========================================= */
+
+.intro-title {
+  position: relative;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+
+  font-family: Arial, sans-serif;
+  font-size: clamp(30px, 7vw, 100px);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.4),
+    0 0 20px rgba(56, 189, 248, 0.3);
+
+  animation: titleAppear 1s ease both;
+}
+
+/* Individual letter-shaped electric outlines */
+
+.intro-title > span {
+  display: inline-block;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  -webkit-text-stroke: 1.5px #00e5ff;
+
+  filter:
+    drop-shadow(0 0 3px #00e5ff)
+    drop-shadow(0 0 7px rgba(0, 229, 255, 0.8));
+
+  animation: letterNeonPulse 2s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   PORTAL LETTER O
+========================================= */
+
+.portal-letter {
+  position: relative;
+  z-index: 5;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  -webkit-text-stroke: 2px #7dd3fc;
+
+  filter:
+    drop-shadow(0 0 8px #38bdf8)
+    drop-shadow(0 0 20px rgba(56, 189, 248, 0.9));
+
+  transform-origin: center;
+
+  transition:
+    transform 2.8s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 1s ease,
+    filter 1s ease;
+}
+
+/* Outer portal light */
+
+.portal-glow {
+  position: absolute;
+  z-index: 2;
+
+  width: 180px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.25),
+    rgba(139, 92, 246, 0.12) 45%,
+    transparent 72%
+  );
+
+  filter: blur(20px);
+  opacity: 0;
+
+  transition: opacity 1s ease, transform 2.8s ease;
+  pointer-events: none;
+}
+
+/* Caption */
+
+.intro-caption {
+  position: relative;
+  z-index: 4;
+
+  margin-top: 35px;
+  font-size: 11px;
+  letter-spacing: 0.45em;
+
+  color: rgba(186, 230, 253, 0.65);
+
+  animation: captionAppear 1.5s ease 0.5s both;
+}
+
+/* =========================================
+   PORTAL ACTIVATION
+========================================= */
+
+.intro-screen.zoom .intro-space {
+  opacity: 1;
+  transform: scale(1.5);
+}
+
+.intro-screen.zoom .portal-tunnel {
+  animation: cameraEnter 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.intro-screen.zoom .intro-title > span:not(.portal-letter),
+.intro-screen.zoom .intro-caption {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.intro-screen.zoom .portal-letter {
+  opacity: 0;
+  transform: scale(18);
+  filter: blur(8px);
+}
+
+.intro-screen.zoom .portal-glow {
+  opacity: 1;
+  transform: scale(5);
+}
+
+/* Final transition */
+
+.intro-screen.exit {
+  opacity: 0;
+  transform: scale(1.2);
+}
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+========================================= */
+
+@keyframes ringSpin {
+  from {
+    transform: rotate(0deg) rotateX(12deg);
+  }
+  to {
+    transform: rotate(360deg) rotateX(12deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  from {
+    transform: rotate(360deg) rotateY(15deg);
+  }
+  to {
+    transform: rotate(0deg) rotateY(15deg);
+  }
+}
+
+@keyframes corePulse {
+  from {
+    transform: scale(0.92);
+    filter: brightness(0.8);
+  }
+  to {
+    transform: scale(1.08);
+    filter: brightness(1.5);
+  }
+}
+
+@keyframes cameraEnter {
+  from {
+    transform: scale(1) rotateX(0deg);
+  }
+  to {
+    transform: scale(7) rotateX(12deg);
+  }
+}
+
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes captionAppear {
+  from {
+    opacity: 0;
+    letter-spacing: 0.8em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.45em;
+  }
+}
+
+@keyframes spaceDrift {
+  from {
+    transform: scale(0.9) rotate(0deg);
+  }
+  to {
+    transform: scale(1.1) rotate(8deg);
+  }
+}
+
+/* Neon letter animation */
+
+@keyframes letterNeonPulse {
+  from {
+    -webkit-text-stroke-color: rgba(0, 229, 255, 0.65);
+
+    filter:
+      drop-shadow(0 0 2px rgba(0, 229, 255, 0.5))
+      drop-shadow(0 0 5px rgba(0, 145, 255, 0.35));
+  }
+
+  to {
+    -webkit-text-stroke-color: #00e5ff;
+
+    filter:
+      drop-shadow(0 0 5px #00e5ff)
+      drop-shadow(0 0 12px rgba(0, 145, 255, 0.85));
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .intro-title {
+    font-size: clamp(25px, 7vw, 42px);
+    letter-spacing: 0.025em;
+  }
+
+  .intro-title > span {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .intro-caption {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+  }
+
+  .portal-tunnel {
+    width: 75vw;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen *,
+  .intro-screen::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,99 +1,242 @@
 
+/* =========================================
+   LIQUID VOICE
+   LIVING WATER INTERFACE
+========================================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: #f8fafc;
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
 }
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #071b32;
+  color: #f0f9ff;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   MAIN APPLICATION
+========================================= */
 
 .app {
-  max-width: 850px;
-  margin: 70px auto;
-  padding: 35px;
-  background: #1e293b;
-  border-radius: 16px;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+  width: min(850px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 65px 25px 55px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  isolation: auto;
 }
 
+/* =========================================
+   MAIN HEADING
+========================================= */
+
 .app h1 {
-  font-size: 32px;
-  margin-bottom: 12px;
-  color: #38bdf8;
+  margin-bottom: 14px;
+  color: #ffffff;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.04em;
+
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.4),
+    0 0 20px rgba(0, 229, 255, 0.3);
 }
 
 .app > p {
-  color: #cbd5e1;
-  margin-bottom: 30px;
+  margin-bottom: 38px;
+  color: rgba(219, 242, 255, 0.78);
+  text-align: center;
+  line-height: 1.6;
 }
 
-/* Text Input */
+/* =========================================
+   TEXT INPUT SECTION
+========================================= */
+
+.text-section {
+  margin-bottom: 28px;
+}
 
 .text-section label,
 .voice-section label {
   display: block;
   margin-bottom: 12px;
-  font-weight: bold;
+  color: #e0f2fe;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .text-section textarea {
+  display: block;
   width: 100%;
-  padding: 18px;
-  border: 1px solid #475569;
-  border-radius: 10px;
-  background: #0f172a;
-  color: white;
-  font-size: 16px;
-  resize: vertical;
+  min-height: 190px;
+  padding: 20px;
+
+  border: 1px solid rgba(186, 230, 253, 0.25);
+  border-radius: 15px;
   outline: none;
+  resize: vertical;
+
+  background: rgba(3, 25, 45, 0.55);
+  color: #f0f9ff;
+
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.text-section textarea::placeholder {
+  color: rgba(203, 225, 240, 0.48);
 }
 
 .text-section textarea:focus {
-  border-color: #38bdf8;
+  border-color: rgba(125, 211, 252, 0.75);
+  background: rgba(3, 25, 45, 0.72);
 }
+
+/* =========================================
+   CHARACTER AND WORD INFORMATION
+========================================= */
 
 .text-info {
   display: flex;
   justify-content: space-between;
-  margin: 15px 0;
-  color: #94a3b8;
-  font-size: 14px;
+  gap: 12px;
+  margin: 14px 2px;
+
+  color: rgba(186, 230, 253, 0.75);
+  font-size: 13px;
 }
 
-/* Buttons */
+/* =========================================
+   BUTTONS
+========================================= */
 
 .app button {
   padding: 12px 22px;
-  border: none;
-  border-radius: 8px;
+
+  border: 1px solid rgba(186, 230, 253, 0.3);
+  border-radius: 9px;
+
+  color: #f0f9ff;
+  font-family: inherit;
+  font-size: 14px;
   cursor: pointer;
-  font-size: 15px;
-  transition: background 0.2s ease;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .text-section button {
-  background: #334155;
-  color: white;
+  background: rgba(8, 47, 73, 0.7);
 }
 
 .text-section button:hover {
-  background: #475569;
+  background: rgba(14, 116, 144, 0.65);
+  transform: translateY(-2px);
 }
+
+/* =========================================
+   LANGUAGE AND VOICE
+========================================= */
+
+.voice-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.voice-section select {
+  width: 100%;
+  padding: 14px;
+
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  border-radius: 10px;
+  outline: none;
+
+  background: rgba(3, 25, 45, 0.65);
+  color: #f0f9ff;
+
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.voice-section select:focus {
+  border-color: #7dd3fc;
+}
+
+.voice-section option {
+  background: #08243b;
+  color: white;
+}
+
+/* =========================================
+   GENERATE SPEECH BUTTON
+========================================= */
 
 .app > button {
   width: 100%;
-  margin-top: 28px;
-  background: #0284c7;
+  margin-top: 30px;
+  padding: 16px;
+
+  border: 1px solid rgba(186, 230, 253, 0.4);
+  border-radius: 12px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(3, 105, 161, 0.85),
+    rgba(37, 99, 150, 0.85)
+  );
+
   color: white;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+
+  box-shadow: 0 8px 25px rgba(2, 132, 199, 0.2);
 }
 
 .app > button:hover:not(:disabled) {
-  background: #0369a1;
+  transform: translateY(-2px);
+
+  background: linear-gradient(
+    110deg,
+    rgba(14, 116, 144, 0.95),
+    rgba(37, 99, 150, 0.95)
+  );
+
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.25);
 }
 
 .app > button:disabled {
@@ -101,89 +244,224 @@ body {
   cursor: not-allowed;
 }
 
-/* Language and Voice Selection */
-
-.voice-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 30px;
-}
-
-.voice-section select {
-  width: 100%;
-  padding: 13px;
-  background: #0f172a;
-  color: white;
-  border: 1px solid #475569;
-  border-radius: 8px;
-  font-size: 15px;
-  cursor: pointer;
-  outline: none;
-}
-
-.voice-section select:focus {
-  border-color: #38bdf8;
-}
-
-/* Error Message */
+/* =========================================
+   ERROR MESSAGE
+========================================= */
 
 .error-message {
-  margin-top: 18px;
-  padding: 12px;
-  background: #450a0a;
-  color: #fca5a5 !important;
-  border: 1px solid #991b1b;
-  border-radius: 8px;
+  margin-top: 20px;
+  padding: 14px;
+
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 9px;
+
+  background: rgba(127, 29, 29, 0.45);
+  color: #fecaca !important;
+  text-align: left !important;
 }
 
-/* Audio Player */
+/* =========================================
+   AUDIO PLAYER
+========================================= */
 
 .audio-section {
   margin-top: 30px;
   padding: 22px;
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 12px;
+
+  border: 1px solid rgba(186, 230, 253, 0.25);
+  border-radius: 14px;
+
+  background: rgba(3, 25, 45, 0.58);
 }
 
 .audio-section h3 {
-  color: #38bdf8;
   margin-bottom: 18px;
+  color: #bae6fd;
 }
 
 .audio-section audio {
+  display: block;
   width: 100%;
   margin-bottom: 18px;
 }
 
 .audio-section a {
   display: inline-block;
-  padding: 11px 20px;
-  background: #16a34a;
-  color: white;
-  text-decoration: none;
+  padding: 12px 20px;
+
   border-radius: 8px;
-  font-weight: bold;
+  background: rgba(8, 145, 178, 0.8);
+
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: background 0.25s ease;
 }
 
 .audio-section a:hover {
-  background: #15803d;
+  background: #0891b2;
 }
 
-/* Responsive Design */
+/* =========================================
+   MAIN PAGE TITLE
+   WHITE LETTERS + ELECTRIC CYAN OUTLINE
+========================================= */
+
+.portal-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  perspective: 600px;
+
+  /* No rectangular border */
+  border: none;
+  border-radius: 0;
+  padding: 12px 0;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Individual text groups */
+
+.portal-title span {
+  display: inline-block;
+
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  -webkit-text-stroke: 1.5px #00e5ff;
+
+  text-shadow:
+    0 0 5px rgba(255, 255, 255, 0.35);
+
+  filter:
+    drop-shadow(0 0 3px #00e5ff)
+    drop-shadow(0 0 7px rgba(0, 229, 255, 0.8));
+
+  animation:
+    portalReveal 0.9s ease both,
+    pageTitleNeon 2s ease-in-out infinite alternate;
+}
+
+/* Staggered heading reveal */
+
+.portal-title span:nth-child(1) {
+  animation-delay: 0.1s, 0s;
+}
+
+.portal-title span:nth-child(2) {
+  animation-delay: 0.3s, 0s;
+}
+
+.portal-title span:nth-child(3) {
+  animation-delay: 0.5s, 0s;
+}
+
+/* =========================================
+   HEADING REVEAL ANIMATION
+========================================= */
+
+@keyframes portalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotateX(-35deg);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   ELECTRIC LETTER GLOW
+========================================= */
+
+@keyframes pageTitleNeon {
+  from {
+    -webkit-text-stroke-color: rgba(0, 229, 255, 0.65);
+
+    text-shadow:
+      0 0 3px rgba(255, 255, 255, 0.25);
+
+    filter:
+      drop-shadow(0 0 2px rgba(0, 229, 255, 0.5))
+      drop-shadow(0 0 5px rgba(0, 145, 255, 0.35));
+  }
+
+  to {
+    -webkit-text-stroke-color: #00e5ff;
+
+    text-shadow:
+      0 0 7px rgba(255, 255, 255, 0.5);
+
+    filter:
+      drop-shadow(0 0 5px #00e5ff)
+      drop-shadow(0 0 12px rgba(0, 145, 255, 0.85));
+  }
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
 
 @media (max-width: 600px) {
   .app {
-    margin: 25px 15px;
-    padding: 22px;
+    width: calc(100% - 30px);
+    padding: 40px 5px;
   }
 
   .app h1 {
-    font-size: 26px;
+    font-size: 29px;
+  }
+
+  .portal-title {
+    gap: 6px;
+  }
+
+  .portal-title span {
+    -webkit-text-stroke-width: 1px;
   }
 
   .voice-section {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
+
+  .text-section textarea {
+    min-height: 160px;
+  }
+
+  .text-info {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-title span {
+    animation: none;
+  }
+}
+
+/* =========================================
+   MAIN PAGE BACKGROUND IMAGE
+========================================= */
+
+body {
+  background:
+    linear-gradient(
+      rgba(15, 5, 25, 0.12),
+      rgba(10, 8, 30, 0.22)
+    ),
+    url('/images/main-background.jpg') center center / cover fixed no-repeat;
 }
